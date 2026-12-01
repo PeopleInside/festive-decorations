@@ -22,3 +22,7 @@ Abilita l'estensione dal pannello admin e configurala dalla sua pagina impostazi
 2. Fuori dal Natale, nel periodo neve (default 25/10 – 07/01): solo neve (CANVAS NEVE).
 3. Periodo lucciole (default 08/01 – 24/10): script lucciole.
 Titolo, logo, menù e festone emoji seguono il tema del giorno (festività/stagioni), come nel plugin WordPress.
+
+## Pop up opzioni visitatori
+
+Cliccando sui pulsanti ON/OFF si apre un menù per fermare neve, lucciole e animazioni, ma solo se c'è più di una scelta. Con la sola neve o le sole lucciole (senza decorazioni attive) il pulsante attiva/disattiva direttamente l'effetto. Dalle impostazioni dell'estensione («Pop up opzioni per i visitatori») il menù può essere disattivato del tutto.

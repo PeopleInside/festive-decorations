@@ -330,7 +330,7 @@
       }
     }
     PNL.fx.snow = { isOn: () => snowActive, set: setSnow };
-    PNL.prep(btn, true);
+    PNL.prep(btn, true, 'snow');
     btn.setAttribute('aria-label', PNL.t('snowAria'));
     btn.addEventListener("click", (e) => {
       if (hasMoved) {
@@ -338,7 +338,7 @@
         e.stopPropagation();
         return;
       }
-      PNL.openPanel(btn);
+      PNL.activate(btn, 'snow');
     });
   }
 })();

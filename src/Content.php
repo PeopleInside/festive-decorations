@@ -127,6 +127,7 @@ class Content
                 'mode'  => $o['ff_mode'] === 'first' ? 'first' : 'always',
             ] : null,
             'fxToggle'     => self::b($o['fx_toggle']),
+            'fxPanel'      => self::b($o['fx_panel']),
             'animEmoji'    => self::b($o['anim_emoji']),
             'animLogo'     => self::b($o['anim_logo']),
             'i18n'         => $this->strings(),

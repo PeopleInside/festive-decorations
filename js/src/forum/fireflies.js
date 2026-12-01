@@ -149,7 +149,7 @@ export function initFireflies(C) {
   }
   PNL.fx.ff = { isOn: () => magicEnabled, set: setMagic };
   toggle.setAttribute('aria-label', PNL.t('ffAria'));
-  PNL.prep(toggle);
+  PNL.prep(toggle, false, 'ff');
 
   setInterval(createFirefly, 100);
 }

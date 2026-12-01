@@ -11,5 +11,8 @@
   "scripts": {
     "dev": "webpack --mode development --watch",
     "build": "webpack --mode production"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2"
   }
 }
