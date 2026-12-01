@@ -6,11 +6,12 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Flarum\Frontend\Document;
 use Flarum\Settings\SettingsRepositoryInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 class Content
 {
-    public function __construct(protected SettingsRepositoryInterface $settings)
+    public function __construct(protected SettingsRepositoryInterface $settings, protected TranslatorInterface $translator)
     {
     }
 
@@ -126,6 +127,9 @@ class Content
                 'mode'  => $o['ff_mode'] === 'first' ? 'first' : 'always',
             ] : null,
             'fxToggle'     => self::b($o['fx_toggle']),
+            'animEmoji'    => self::b($o['anim_emoji']),
+            'animLogo'     => self::b($o['anim_logo']),
+            'i18n'         => $this->strings(),
         ];
 
         /* CSS dinamico (solo variabili e custom CSS - gli stili statici sono compilati in forum.less) */
@@ -135,6 +139,14 @@ class Content
             $css .= '.dfest-h1::before{' . $q($t['title'][0]) . 'display:inline-block;margin-right:.35em;transform-origin:50% 90%;}';
             $css .= '.dfest-h1::after{' . $q($t['title'][1]) . 'display:inline-block;margin-left:.35em;transform-origin:50% 90%;}';
         }
+        if (! self::b($o['anim_emoji'])) {
+            $css .= '.dfest-h1::before,.dfest-h1::after,.dfest-garland span{animation:none!important;}';
+        }
+        if (! self::b($o['anim_logo'])) {
+            $css .= '.dfest-badge{animation:none!important;}';
+        }
+        $css .= 'body.dfest-stop-emoji .dfest-h1::before,body.dfest-stop-emoji .dfest-h1::after,body.dfest-stop-emoji .dfest-garland span{animation:none!important;}body.dfest-stop-logo .dfest-badge{animation:none!important;}';
+        $css .= '#dfestFxPanel{position:fixed;z-index:100000;box-sizing:border-box;width:280px;max-width:calc(100vw - 16px);padding:12px 14px;background:#fff;color:#222;border:1px solid rgba(0,0,0,.15);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;}' . '#dfestFxPanel .dfest-fxp-title{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin:0 0 8px;}' . '#dfestFxPanel .dfest-fxp-close{background:none;border:0;box-shadow:none;cursor:pointer;font-size:18px;line-height:1;padding:2px 6px;color:#555;}' . '#dfestFxPanel label{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;cursor:pointer;font-weight:normal;color:inherit;}' . '#dfestFxPanel input[type=checkbox]{margin:2px 0 0;flex:none;}' . '#toggleSnow,#magicToggle{cursor:pointer;}' . 'body.dfest-stop-emoji .dfest-h1::before,body.dfest-stop-emoji .dfest-h1::after,body.dfest-stop-emoji .dfest-garland span{animation:none!important;}' . 'body.dfest-stop-logo .dfest-badge{animation:none!important;}';
         if (! self::b($o['fx_toggle'])) {
             $css .= '#toggleSnow,#magicToggle{display:none!important;}';
         }
@@ -149,5 +161,15 @@ class Content
             $js .= 'document.documentElement.classList.add("dfest-xmas");';
         }
         $document->head[] = '<script id="dfest-config">' . $js . '</script>';
+    }
+
+    /** Testi del pannello visitatore, nella lingua del forum (locale/*.yml) */
+    private function strings(): array
+    {
+        $out = [];
+        foreach (['panelTitle', 'close', 'toggleTitle', 'stopSnow', 'stopFf', 'stopEmoji', 'stopLogo', 'snowAria', 'ffAria'] as $k) {
+            $out[$k] = $this->translator->trans('peopleinside-festive.forum.' . $k);
+        }
+        return $out;
     }
 }

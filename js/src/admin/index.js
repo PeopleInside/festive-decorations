@@ -90,6 +90,8 @@ app.initializers.add(ID, () => {
     first: 'Solo i primi 60 s della sessione, poi il pulsante lampeggia',
   }, undefined, 'always');
   bool('fx_toggle', 'Mostra i pulsanti ON/OFF di neve e lucciole', undefined, true);
+  bool('anim_emoji', 'Animazione emoticon (titolo e festoni)', 'Dondolio delle emoji ai lati del titolo e dei festoni. Se disattivata le emoji restano ferme e ai visitatori non viene proposta l’opzione per fermarle.', true);
+  bool('anim_logo', 'Animazione emoji sul logo', 'Piccolo movimento dell’emoji accanto al logo. Se disattivata resta ferma e ai visitatori non viene proposta l’opzione per fermarla.', true);
 
   ext.registerSetting({
     setting: P + 'custom_css',

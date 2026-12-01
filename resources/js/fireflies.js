@@ -1,6 +1,7 @@
 ;(function(){
 function initFireflies() {
     var c = window.DFEST;
+    var PNL = window.dfestPanel(c);
     if (!c || !c.enabled || !c.ff) {
         return;
     }
@@ -143,12 +144,15 @@ function initFireflies() {
         }, 60000);
     }
 
-    toggle.addEventListener('click', () => {
-        magicEnabled = !magicEnabled;
-        localStorage.setItem('fireflies_enabled', magicEnabled ? 'true' : 'false');
-        toggle.textContent = magicEnabled ? '✨ ON' : '☆ OFF';
-        if (!magicEnabled) fadeOutFireflies();
-    });
+    function setMagic(on) {
+    magicEnabled = !!on;
+    localStorage.setItem('fireflies_enabled', magicEnabled ? 'true' : 'false');
+    toggle.textContent = magicEnabled ? '✨ ON' : '☆ OFF';
+    if (!magicEnabled) fadeOutFireflies();
+  }
+  PNL.fx.ff = { isOn: () => magicEnabled, set: setMagic };
+  toggle.setAttribute('aria-label', PNL.t('ffAria'));
+  PNL.prep(toggle);
 
     setInterval(createFirefly, 100);
 }

@@ -1,4 +1,7 @@
+import { createPanel } from './panel';
+
 export function initFireflies(C) {
+  const PNL = createPanel(window.DFEST);
   C = C || {};
 
   const container = document.getElementById('magicContainer') || (() => {
@@ -138,12 +141,15 @@ export function initFireflies(C) {
     }, 60000);
   }
 
-  toggle.addEventListener('click', () => {
-    magicEnabled = !magicEnabled;
+  function setMagic(on) {
+    magicEnabled = !!on;
     localStorage.setItem('fireflies_enabled', magicEnabled ? 'true' : 'false');
     toggle.textContent = magicEnabled ? '✨ ON' : '☆ OFF';
     if (!magicEnabled) fadeOutFireflies();
-  });
+  }
+  PNL.fx.ff = { isOn: () => magicEnabled, set: setMagic };
+  toggle.setAttribute('aria-label', PNL.t('ffAria'));
+  PNL.prep(toggle);
 
   setInterval(createFirefly, 100);
 }
