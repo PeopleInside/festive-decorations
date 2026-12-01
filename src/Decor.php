@@ -37,7 +37,7 @@ class Decor
 
     public static function booleanKeys(): array
     {
-        $keys = ['enabled', 'heading', 'logo', 'menu', 'xmas_hats', 'fx_toggle', 'anim_emoji', 'anim_logo'];
+        $keys = ['enabled', 'heading', 'logo', 'menu', 'xmas_hats', 'fx_toggle', 'fx_panel', 'anim_emoji', 'anim_logo'];
         foreach (self::eventKeys() as $k) {
             $keys[] = 'ev_' . $k;
         }
@@ -55,7 +55,7 @@ class Decor
             'xmas_start' => '01/12', 'xmas_end' => '06/01', 'xmas_hats' => '1',
             'snow_start' => '25/10', 'snow_end' => '07/01', 'snow_count' => 140, 'snow_max' => 180,
             'ff_start' => '08/01', 'ff_end' => '24/10', 'ff_count' => 20, 'ff_speed' => 3, 'ff_mode' => 'always',
-            'fx_toggle' => '1', 'anim_emoji' => '1', 'anim_logo' => '1', 'custom_css' => '',
+            'fx_toggle' => '1', 'fx_panel' => '1', 'anim_emoji' => '1', 'anim_logo' => '1', 'custom_css' => '',
         ];
         $on = ['natale', 'halloween', 'capodanno', 'sanvalentino', 'pride', 'primavera', 'estate', 'autunno', 'inverno'];
         foreach (self::eventKeys() as $k) {

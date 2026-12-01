@@ -90,6 +90,7 @@ app.initializers.add(ID, () => {
     first: 'Solo i primi 60 s della sessione, poi il pulsante lampeggia',
   }, undefined, 'always');
   bool('fx_toggle', 'Mostra i pulsanti ON/OFF di neve e lucciole', undefined, true);
+  bool('fx_panel', 'Pop up con le opzioni per i visitatori', 'Al clic sui pulsanti si apre un menù per fermare neve, lucciole e animazioni. Il menù compare solo se c’è più di una scelta (ad es. non con la sola neve o le sole lucciole senza decorazioni: in quel caso il pulsante attiva/disattiva direttamente l’effetto). Se disattivato, i pulsanti commutano sempre direttamente l’effetto.', true);
   bool('anim_emoji', 'Animazione emoticon (titolo e festoni)', 'Dondolio delle emoji ai lati del titolo e dei festoni. Se disattivata le emoji restano ferme e ai visitatori non viene proposta l’opzione per fermarle.', true);
   bool('anim_logo', 'Animazione emoji sul logo', 'Piccolo movimento dell’emoji accanto al logo. Se disattivata resta ferma e ai visitatori non viene proposta l’opzione per fermarla.', true);
 

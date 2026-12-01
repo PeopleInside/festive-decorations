@@ -60,6 +60,22 @@ function row(text, checked, onChange) {
   l.appendChild(i); l.appendChild(s);
   return l;
 }
+/* Quante opzioni avrebbe il pannello? Le animazioni (emoji/logo) contano solo se c'è una decorazione attiva. */
+function optionCount() {
+  var n = 0;
+  if (c.snow) { n++; }
+  if (c.ff) { n++; }
+  if (c.theme && c.animEmoji && (c.heading || c.headingH2 || c.menu || c.footer)) { n++; }
+  if (c.theme && c.animLogo && c.logo) { n++; }
+  return n;
+}
+/* Il pop up serve solo se è abilitato nelle impostazioni e c'è più di una scelta:
+   con un solo effetto e nessuna decorazione il pulsante commuta direttamente ON/OFF. */
+function usePanel() { return c.fxPanel !== false && optionCount() >= 2; }
+function activate(btn, key) {
+  if (usePanel()) { openPanel(btn); return; }
+  if (key && fx[key]) { fx[key].set(!fx[key].isOn()); }
+}
 function openPanel(btn) {
   if (panel && panelBtn === btn) { closePanel(); return; }
   closePanel();
@@ -79,10 +95,10 @@ function openPanel(btn) {
 
   if (fx.snow) { panel.appendChild(row(t('stopSnow'), !fx.snow.isOn(), function(stop){ fx.snow.set(!stop); })); }
   if (fx.ff) { panel.appendChild(row(t('stopFf'), !fx.ff.isOn(), function(stop){ fx.ff.set(!stop); })); }
-  if (c.animEmoji && (c.heading || c.headingH2 || c.menu || c.footer)) {
+  if (c.theme && c.animEmoji && (c.heading || c.headingH2 || c.menu || c.footer)) {
     panel.appendChild(row(t('stopEmoji'), lsGet(KEY_EMOJI) === '1', function(stop){ lsSet(KEY_EMOJI, stop ? '1' : '0'); applyAnimPrefs(); }));
   }
-  if (c.animLogo && c.logo) {
+  if (c.theme && c.animLogo && c.logo) {
     panel.appendChild(row(t('stopLogo'), lsGet(KEY_LOGO) === '1', function(stop){ lsSet(KEY_LOGO, stop ? '1' : '0'); applyAnimPrefs(); }));
   }
   document.body.appendChild(panel);
@@ -103,13 +119,17 @@ function openPanel(btn) {
   document.addEventListener('click', onDocClick, true);
   document.addEventListener('keydown', onKey, true);
 }
-function prep(btn, noClick) {
-  btn.title = t('toggleTitle');
-  btn.setAttribute('aria-haspopup', 'dialog');
-  btn.setAttribute('aria-expanded', 'false');
-  if (!noClick) { btn.addEventListener('click', function(){ openPanel(btn); }); }
+function prep(btn, noClick, key) {
+  if (usePanel()) {
+    btn.title = t('toggleTitle');
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+  } else {
+    btn.title = t(key === 'snow' ? 'snowAria' : 'ffAria');
+  }
+  if (!noClick) { btn.addEventListener('click', function(){ activate(btn, key); }); }
 }
-  c.__panel = { fx: fx, t: t, prep: prep, openPanel: openPanel, applyAnimPrefs: applyAnimPrefs };
+  c.__panel = { fx: fx, t: t, prep: prep, openPanel: openPanel, activate: activate, applyAnimPrefs: applyAnimPrefs };
   applyAnimPrefs();
   return c.__panel;
 }
