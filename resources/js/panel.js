@@ -13,6 +13,30 @@ function applyAnimPrefs() {
   setBodyClass('dfest-stop-logo', lsGet(KEY_LOGO) === '1');
 }
 
+/* Tema scuro: scelta esplicita del sito (attributo/classe) → sfondo scuro della pagina → preferenza del sistema operativo */
+function isDarkPage() {
+  var de = document.documentElement, bd = document.body, i, v;
+  var attrs = ['data-theme', 'data-bs-theme', 'data-color-scheme', 'data-color-mode', 'data-mode'];
+  for (i = 0; i < attrs.length; i++) {
+    v = String(de.getAttribute(attrs[i]) || (bd && bd.getAttribute(attrs[i])) || '').toLowerCase();
+    if (/dark|night/.test(v)) { return true; }
+    if (/light|day/.test(v)) { return false; }
+  }
+  var cls = ((de.className || '') + ' ' + ((bd && bd.className) || '')).toLowerCase();
+  if (/(^|\s)(dark|dark-mode|dark-theme|theme-dark|night|night-mode|is-dark)(\s|$)/.test(cls)) { return true; }
+  if (/(^|\s)(light|light-mode|light-theme|theme-light)(\s|$)/.test(cls)) { return false; }
+  var els = [bd, de];
+  for (i = 0; i < els.length; i++) {
+    if (!els[i]) { continue; }
+    var m = /rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?))?/.exec(getComputedStyle(els[i]).backgroundColor || '');
+    if (m && (m[4] === undefined || parseFloat(m[4]) > 0.5)) {
+      if ((0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) < 128) { return true; }
+      break;
+    }
+  }
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+
 var fx = {}, panel = null, panelBtn = null;
 function closePanel() {
   if (panel && panel.parentNode) { panel.parentNode.removeChild(panel); }
@@ -41,6 +65,7 @@ function openPanel(btn) {
   closePanel();
   panel = document.createElement('div');
   panel.id = 'dfestFxPanel';
+  panel.className = isDarkPage() ? 'dfest-dark' : '';
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('lang', LANG);
   panel.setAttribute('aria-label', t('panelTitle'));
