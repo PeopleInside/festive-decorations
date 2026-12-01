@@ -1,5 +1,6 @@
 ;(function(){
   var c = window.DFEST;
+  var PNL = window.dfestPanel(c);
   if (!c || !c.enabled || !c.snow) {
     return;
   }
@@ -311,14 +312,10 @@
     window.addEventListener('touchmove', onMove, { passive: false });
     window.addEventListener('touchend', onEnd);
 
-    btn.addEventListener("click", (e) => {
-      if (hasMoved) {
-        e.preventDefault();
-        e.stopPropagation();
-        return;
-      }
-
-      if (snowActive) {
+        function setSnow(on) {
+      on = !!on;
+      if (on === snowActive) return;
+      if (!on) {
         snowActive = false;
         localStorage.setItem(disableKey, Date.now() + 24 * 60 * 60 * 1000);
         flakes.forEach(f => { if (f.y >= 0) f.fastFall = true; });
@@ -331,6 +328,17 @@
         addNewFlakes(SNOW_CONFIG.flakesOnReenable);
         btn.innerHTML = '<span class="snow-icon active">❄️</span> ON';
       }
+    }
+    PNL.fx.snow = { isOn: () => snowActive, set: setSnow };
+    PNL.prep(btn, true);
+    btn.setAttribute('aria-label', PNL.t('snowAria'));
+    btn.addEventListener("click", (e) => {
+      if (hasMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      PNL.openPanel(btn);
     });
   }
 })();

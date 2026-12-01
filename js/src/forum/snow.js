@@ -1,4 +1,7 @@
+import { createPanel } from './panel';
+
 export function initSnow(cfg) {
+  const PNL = createPanel(window.DFEST);
   const SNOW_CONFIG = {
     initialFlakes: (cfg && cfg.initial) || 140,
     flakesOnReenable: (cfg && cfg.initial) || 140,
@@ -278,14 +281,10 @@ export function initSnow(cfg) {
     window.addEventListener('touchmove', onMove, { passive: false });
     window.addEventListener('touchend', onEnd);
 
-    btn.addEventListener("click", (e) => {
-      if (hasMoved) {
-        e.preventDefault();
-        e.stopPropagation();
-        return;
-      }
-
-      if (snowActive) {
+        function setSnow(on) {
+      on = !!on;
+      if (on === snowActive) return;
+      if (!on) {
         snowActive = false;
         localStorage.setItem(disableKey, Date.now() + 24 * 60 * 60 * 1000);
         flakes.forEach(f => { if (f.y >= 0) f.fastFall = true; });
@@ -298,6 +297,17 @@ export function initSnow(cfg) {
         addNewFlakes(SNOW_CONFIG.flakesOnReenable);
         btn.innerHTML = '<span class="snow-icon active">❄️</span> ON';
       }
+    }
+    PNL.fx.snow = { isOn: () => snowActive, set: setSnow };
+    PNL.prep(btn, true);
+    btn.setAttribute('aria-label', PNL.t('snowAria'));
+    btn.addEventListener("click", (e) => {
+      if (hasMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      PNL.openPanel(btn);
     });
   }
 

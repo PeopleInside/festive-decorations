@@ -25,6 +25,7 @@ if (is_file(__DIR__ . '/js/dist/forum.js')) {
     $frontend->js(__DIR__ . '/js/dist/forum.js');
 } else {
     $frontend
+        ->js(__DIR__ . '/resources/js/panel.js')
         ->js(__DIR__ . '/resources/js/decor.js')
         ->js(__DIR__ . '/resources/js/snow.js')
         ->js(__DIR__ . '/resources/js/hats.js')
@@ -35,5 +36,6 @@ return [
     $frontend,
     (new Extend\Frontend('admin'))
         ->js(__DIR__ . '/js/dist/admin.js'),
+    new Extend\Locales(__DIR__ . '/locale'),
     $settings,
 ];
