@@ -157,7 +157,7 @@ class Content
             $css .= '#toggleSnow,#magicToggle{display:none!important;}';
         }
         if ($o['custom_css'] !== '') {
-            $css .= "\n" . strip_tags($o['custom_css']);
+            $css .= "\n" . str_replace('<', '\\3C ', strip_tags($o['custom_css']));
         }
         $document->head[] = '<style id="dfest-dynamic-css">' . $css . '</style>';
 
